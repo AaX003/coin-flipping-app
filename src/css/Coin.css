@@ -1,65 +1,145 @@
-* {
-  padding:0;
-  box-sizing:border-box;
-  margin:0;
+/* === RESET / THEME === */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0a0a0f;
+  --panel: #111827;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --accent: #facc15; /* gold */
+  --accent-2: #38bdf8; /* blue */
+  --win: #22c55e;
+  --lose: #ef4444;
 }
 
+html, body {
+  height: 100%;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  background:
+    var(--bg);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
+/* === CONTAINER === */
+.container {
+  width: min(480px, 92vw);
+  background: var(--panel);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px rgba(55, 41, 3, 0.45);
+  padding: 28px;
+  text-align: center;
+}
+
+/* === COIN AREA === */
 .coin-container {
-  margin:2%;
-  margin-top:18vh;
-  display:flex;
-  flex-direction:row;
-  justify-content:center;
-  align-items:center;
-  gap: 1.75em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  perspective: 900px;
 }
 
+.coin-container img {
+  display: block;
+  border-radius: 50%;
+  box-shadow:
+    0 0 40px rgba(250,204,21,.25),
+    0 8px 25px rgba(0,0,0,.4),
+    inset 0 0 8px rgba(255,255,255,.2);
+  transition: transform 0.3s ease, filter 0.2s ease;
+}
+
+/* coin spinning animation */
+@keyframes flipSpin {
+  0%   { transform: rotateY(0deg); }
+  50%  { transform: rotateY(1800deg); }
+  100% { transform: rotateY(3600deg); }
+}
+
+.coin-container.is-flipping img {
+  animation: flipSpin 2.2s ease-in-out;
+  filter: brightness(1.15) saturate(1.1);
+}
+
+/* === BUTTONS === */
 .button-container {
-  display:flex;
-  flex-direction:row;
-  justify-content:center;
-  align-items:center;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
-.heads-btn,
+button {
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #111;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.heads-btn {
+  background: linear-gradient(180deg, var(--accent), #d4a515);
+  box-shadow: 0 6px 16px rgba(250,204,21,.4);
+}
+
 .tails-btn {
-  margin: 2%;
-  padding:0.7rem 1.2rem;
-  background-color:black;
-  border:none;
-  border-radius:10px;
-  color:white;
-  font-weight:bold;
-  transition:all 0.3s;
+  background: linear-gradient(180deg, var(--accent-2), #0284c7);
+  box-shadow: 0 6px 16px rgba(56,189,248,.35);
 }
 
-.heads-btn:disabled,
-.tails-btn:disabled {
-  opacity: 0.4;
+button:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+button:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
 }
 
-.generate-btn:disabled {
-  opacity: 0;
-}
-
+/* === COUNTER === */
 .counter-container {
-  position: absolute;
-  top: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 150px;
-  background-color: rgba(128, 128, 128, 0.17);
-  padding: 1.5rem 1.2rem;
-  text-align: center;
-  border-radius: 8px;
+  margin: 14px 0;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  padding: 10px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border);
 }
 
-.counter-container p,
-.msg-container p {
-  font-size: 16px;
-}
-
+/* === MESSAGES === */
 .msg-container {
-  text-align: center;
+  margin-top: 12px;
+  height: 24px;
+}
+.win-msg {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(34,197,94,0.15);
+  color: var(--win);
+  animation: fadePop 0.3s ease;
+}
+@keyframes fadePop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 420px) {
+  .coin-container img { width: 200px; height: 200px; }
+  .button-container { flex-direction: column; gap: 10px; }
 }
